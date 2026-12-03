@@ -66,9 +66,20 @@ jobs:
         run: python3 scripts/proxy_handler.py stop
 
   anyrouter-checkin:
-    name: AnyRouter check-in
+    name: AnyRouter check-in (${{ matrix.account }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - account: account-1
+            refresh_secret: NEW_API_REFRESH
+          - account: account-2
+            refresh_secret: NEW_API_REFRESH_2
+          - account: account-3
+            refresh_secret: NEW_API_REFRESH_3
 
     steps:
       - name: Checkout repository
@@ -90,7 +101,7 @@ jobs:
       - name: Prepare encrypted auth cache
         id: auth-state
         env:
-          NEW_API_REFRESH: ${{ secrets.NEW_API_REFRESH }}
+          NEW_API_REFRESH: ${{ secrets[matrix.refresh_secret] }}
         run: python AnyRouter/app.py --prepare-state
 
       - name: Restore encrypted auth state
@@ -109,7 +120,7 @@ jobs:
         id: checkin
         working-directory: AnyRouter
         env:
-          NEW_API_REFRESH: ${{ secrets.NEW_API_REFRESH }}
+          NEW_API_REFRESH: ${{ secrets[matrix.refresh_secret] }}
           AUTH_STATE_FILE: ${{ runner.temp }}/anyrouter-auth/session.enc
         run: python app.py
 
