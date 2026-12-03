@@ -98,14 +98,14 @@ Cookie 失效、撤销或网站要求 Turnstile 人机验证时，签到会失�
 
 <!-- checkin-results:start -->
 
-北京时间：2026-12-03 10:28:55 (UTC+8)
+北京时间：2026-12-03 10:36:42 (UTC+8)
 
 | 服务 | 状态 |
 | --- | --- |
 | Agent Router | 已跳过 (`skipped`) |
 | AnyRouter | 成功 (`success`) |
 
-[查看本次运行](https://github.com/NewLongmo/any_agent_checkin/actions/runs/47019924071)
+[查看本次运行](https://github.com/NewLongmo/any_agent_checkin/actions/runs/47020770195)
 
 <!-- checkin-results:end -->
 
